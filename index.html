@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athreya Sriram portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio for an electrical and computer engineering student. It opens on a drawn circuit board and walks through battery management hardware, test circuitry, a race-car traction controller, FPGA and CPU projects, and radar research. Bright white pages with a deep blue board, gold pads and a racing red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1220);--ink:light-dark(#141821,#e9edf5);--mute:light-dark(#4d5566,#a7b0c2);
+--mask:#12306b;--mask2:#0d2452;--gold:#d2a54a;--gold2:#f0cf86;--red:#e0262f;--line:light-dark(#e3e6ec,#222c40);--card:light-dark(#f5f7fb,#131b2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--mask2);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-family:Archivo;font-weight:800;margin-right:auto}
+nav a{text-decoration:none;opacity:.85;padding:10px 0}nav a:hover,nav a:focus-visible{opacity:1;color:var(--gold2)}
+header{background:var(--mask);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.hero p{font-size:18px;color:#d6def0;max-width:34em}
+.tag{color:var(--gold2);font-weight:600;margin:0 0 14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:1.5px solid var(--gold)}
+.cta a.p{background:var(--gold);color:#1b1404}
+.cta a:focus-visible,nav a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+svg.board{width:100%;height:auto;display:block}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.figs div{background:var(--bg);padding:22px 16px}
+.figs b{display:block;font:800 clamp(28px,4vw,44px)/1 Archivo,sans-serif;color:var(--red)}
+.figs span{color:var(--mute);font-size:14px}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.lede{color:var(--mute);max-width:44em;margin:0 0 32px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);padding-block:32px;border-top:1px solid var(--line)}
+.proj h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.proj ul{margin:0;padding-left:1.1em}.proj li{margin-bottom:8px}
+.win{display:inline-block;margin-top:14px;font-weight:600;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{margin:8px 0 0}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.skills h3{font-size:18px;margin-bottom:6px;color:var(--red)}
+.skills p{margin:0;color:var(--mute)}
+footer{background:var(--mask2);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+footer h2{color:#fff}footer p{color:#c7d1e6;margin:6px 0 0}
+@media(max-width:820px){.hero,.proj{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Athreya Sriram</b><a href="#work">Work</a><a href="#more">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <p class="tag">Electrical &amp; Computer Engineering, Carnegie Mellon University</p>
+  <h1>I build hardware that has to work the first time.</h1>
+  <p>Sophomore at CMU (3.76 GPA) leading battery management and test hardware for Carnegie Mellon Racing. I design boards in Altium, simulate them in LTspice, write the firmware, and bring them up on the car. Next: digital design, verification and AI hardware.</p>
+  <div class="cta"><a class="p" href="#work">See the work</a><a href="https://www.linkedin.com/in/athreya-sriram">LinkedIn</a><a href="mailto:athreya2@andrew.cmu.edu">Email</a></div>
+ </div>
+ <svg class="board" viewBox="0 0 560 400" role="img" aria-label="Drawing of a four-layer battery management board with a BQ79600 bridge, microcontroller, CAN transceiver and connectors">
+  <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4596"/><stop offset="1" stop-color="#0f2a63"/></linearGradient>
+  <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58e"/><stop offset="1" stop-color="#c4943a"/></linearGradient></defs>
+  <rect x="28" y="36" width="520" height="348" rx="18" fill="#071634" opacity=".55"/>
+  <rect x="14" y="20" width="520" height="348" rx="18" fill="url(#gm)" stroke="#2f5cb8" stroke-width="2"/>
+  <g fill="none" stroke="#2e60c4" stroke-width="4" stroke-linecap="round" opacity=".9">
+   <path d="M110 120 H190 L215 145 H260"/><path d="M110 150 H180 L200 170 H260"/><path d="M110 180 H170 L190 200 H260"/>
+   <path d="M360 160 H420 L445 135 H500"/><path d="M360 190 H500"/><path d="M360 220 H420 L445 245 H500"/>
+   <path d="M310 260 V300 L330 320 H420"/><path d="M290 260 V320"/>
+  </g>
+  <g fill="url(#au)"><circle cx="40" cy="46" r="9"/><circle cx="508" cy="46" r="9"/><circle cx="40" cy="342" r="9"/><circle cx="508" cy="342" r="9"/></g>
+  <g fill="#0f2a63"><circle cx="40" cy="46" r="4"/><circle cx="508" cy="46" r="4"/><circle cx="40" cy="342" r="4"/><circle cx="508" cy="342" r="4"/></g>
+  <rect x="44" y="96" width="66" height="112" rx="5" fill="#e9e6dc"/><rect x="44" y="96" width="66" height="14" rx="5" fill="#cfcabb"/>
+  <g fill="url(#au)"><rect x="56" y="118" width="42" height="7"/><rect x="56" y="146" width="42" height="7"/><rect x="56" y="174" width="42" height="7"/></g>
+  <text x="77" y="226" fill="#fff" font-family="Inter" font-size="12" text-anchor="middle">isoSPI in</text>
+  <rect x="258" y="118" width="104" height="146" rx="6" fill="#16181d"/><rect x="258" y="118" width="104" height="20" rx="6" fill="#2a2d35"/>
+  <g fill="url(#au)"><rect x="250" y="148" width="8" height="5"/><rect x="250" y="166" width="8" height="5"/><rect x="250" y="184" width="8" height="5"/><rect x="250" y="202" width="8" height="5"/><rect x="250" y="220" width="8" height="5"/><rect x="250" y="238" width="8" height="5"/>
+  <rect x="362" y="148" width="8" height="5"/><rect x="362" y="166" width="8" height="5"/><rect x="362" y="184" width="8" height="5"/><rect x="362" y="202" width="8" height="5"/><rect x="362" y="220" width="8" height="5"/><rect x="362" y="238" width="8" height="5"/></g>
+  <text x="310" y="196" fill="#fff" font-family="Archivo" font-weight="800" font-size="17" text-anchor="middle">STM32</text>
+  <text x="310" y="216" fill="#9aa3b5" font-family="Inter" font-size="11" text-anchor="middle">RTOS firmware</text>
+  <rect x="150" y="52" width="88" height="44" rx="4" fill="#16181d"/><text x="194" y="79" fill="#fff" font-family="Inter" font-weight="600" font-size="13" text-anchor="middle">BQ79600</text>
+  <path d="M194 96 V118 H258" fill="none" stroke="#2e60c4" stroke-width="4"/>
+  <rect x="420" y="300" width="70" height="40" rx="4" fill="#16181d"/><text x="455" y="325" fill="#fff" font-family="Inter" font-weight="600" font-size="13" text-anchor="middle">CAN</text>
+  <rect x="496" y="118" width="26" height="140" rx="4" fill="#e9e6dc"/>
+  <g fill="url(#au)"><rect x="502" y="130" width="14" height="10"/><rect x="502" y="154" width="14" height="10"/><rect x="502" y="186" width="14" height="10"/><rect x="502" y="210" width="14" height="10"/><rect x="502" y="236" width="14" height="10"/></g>
+  <g fill="#1a1a1a"><rect x="400" y="70" width="22" height="12" rx="2"/><rect x="430" y="70" width="22" height="12" rx="2"/><rect x="460" y="70" width="22" height="12" rx="2"/><rect x="160" y="300" width="22" height="12" rx="2"/><rect x="190" y="300" width="22" height="12" rx="2"/></g>
+  <g fill="url(#au)"><rect x="398" y="72" width="4" height="8"/><rect x="420" y="72" width="4" height="8"/><rect x="428" y="72" width="4" height="8"/><rect x="450" y="72" width="4" height="8"/><rect x="458" y="72" width="4" height="8"/><rect x="480" y="72" width="4" height="8"/></g>
+  <circle cx="120" cy="320" r="7" fill="#e0262f"/><circle cx="120" cy="320" r="13" fill="#e0262f" opacity=".25"/>
+  <text x="140" y="349" fill="#fff" font-family="Inter" font-size="12">4-layer · Altium · safety-critical</text>
+ </svg>
+</div></header>
+
+<section class="figs" aria-label="Key results">
+ <div><b>1st</b><span>Formula Hybrid acceleration, 3.62 s</span></div>
+ <div><b>7.5%+</b><span>faster 75 m acceleration from my traction controller</span></div>
+ <div><b>200 Hz</b><span>torque-vectoring control loop on STM32</span></div>
+ <div><b>Top 8</b><span>of 124 teams at HackCMU</span></div>
+</section>
+
+<section class="band" id="work"><div class="wrap">
+ <h2>Race-car hardware</h2>
+ <p class="lede">At Carnegie Mellon Racing I own two boards and the acceleration controls. The car is high-voltage and electrically noisy, so every design gets simulated first and validated on the bench before it goes in the car.</p>
+ <div id="proj"></div>
+</div></section>
+
+<section class="band" id="more" style="background:var(--card)"><div class="wrap">
+ <h2>Digital design and research</h2>
+ <p class="lede">Where I'm heading: RTL, verification and the hardware underneath AI. Spring 2027 I'm taking Logic Design &amp; Verification (18-341).</p>
+ <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2>Toolbox</h2>
+ <p class="lede">What I use day to day.</p>
+ <div class="skills" id="sk"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+ <div><h2>Looking for Summer 2027 hardware internships</h2><p>Board design, validation, digital design and verification, FPGA, and AI hardware. Available from mid-January 2027 for co-ops.</p></div>
+ <div class="cta"><a class="p" href="mailto:athreya2@andrew.cmu.edu">athreya2@andrew.cmu.edu</a><a href="https://www.linkedin.com/in/athreya-sriram">LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+ {t:'BMS master board',m:'System lead · Carnegie Mellon Racing · May 2026 to now',s:'The board that watches every cell in the accumulator and tells the rest of the car when something is wrong. It has to stay correct in a high-voltage, high-EMI environment.',b:['Led design, layout and verification of a 4-layer, safety-critical board in Altium Designer','BQ79600-based isoSPI daisy chain collecting cell data from the slave boards','CAN transceiver stage broadcasting cell state across the vehicle network','Simulated each circuit in LTspice, then the full system, before committing to layout','Co-developed RTOS firmware that reports real-time faults to the rest of the car'],c:['Altium','LTspice','BQ79600','isoSPI','CAN','RTOS']},
+ {t:'Test board and pre-charge',m:'System lead · Carnegie Mellon Racing · May 2026 to now',s:'One board that holds all of the car’s experimental circuitry, so each new subsystem is proven on the bench before it reaches production.',b:['Designed and laid out the consolidated Test Board; validated each subsystem on the bench','Co-designed hardware pre-charge for the DTI inverters, replacing a firmware approach whose failures (version ambiguity, MCU voltage sensing issues, welded relays) were a safety risk','Co-designed UVLO protection with a high-power MOSFET in place of a relay, shrinking the footprint to an all-PCB design'],c:['Power electronics','Pre-charge','UVLO','Bench validation']},
+ {t:'Traction and torque-vectoring control',m:'Controls acceleration lead · Carnegie Mellon Racing · Sept 2025 to now',s:'An active longitudinal slip controller that computes ideal wheel torques from per-wheel load, wheel speed and body velocity.',b:['Written in C on an STM32, running a 200 Hz control loop','Down-selected from 5 candidate algorithms with Python and Simulink vehicle and Pacejka tire-model simulations','Tuned and validated on the physical car'],c:['C','STM32','Simulink','Python','Pacejka'],w:'Over 7.5% faster 75 m acceleration · 1st place at Formula Hybrid (3.62 s)'}
+];
+document.getElementById('proj').innerHTML=P.map(p=>`<article class="proj"><div><h3>${esc(p.t)}</h3><p class="meta">${esc(p.m)}</p><p>${esc(p.s)}</p><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.w?`<span class="win">${esc(p.w)}</span>`:''}</div></article>`).join('');
+const C=[
+ {t:'Breakout on an FPGA',m:'18-240 · SystemVerilog · Spartan-7',d:'Game logic and input handling as synthesizable RTL, with a VGA timing module driving a monitor over HDMI. Every module verified with its own testbench before going to hardware.'},
+ {t:'Multi-cycle RISC CPU',m:'18-240 · SystemVerilog',d:'Fetch, decode and execute stages, register file, MUX-controlled ALU inputs, status flags and MAR/MDR memory access. Modified the course architecture and verified the changes in simulation.'},
+ {t:'Motion-scored game, HackCMU',m:'Firmware lead · ESP32 · 24 hours',d:'Rotated phone IMU readings into a global frame, filtered noise with dynamic thresholds, and drove a live LCD scoring display. Top 8 of 124 teams.'},
+ {t:'SAR drone radar',m:'MIT Beaver Works · Research assistant · 2024',d:'Combined radar filtering techniques in Python to raise SNR, and implemented back-projection on a SAR drone to image its surroundings. Contributed to ground-penetrating radar research for buried landmines.'}
+];
+document.getElementById('cards').innerHTML=C.map(c=>`<div class="card"><h3>${esc(c.t)}</h3><p class="meta">${esc(c.m)}</p><p>${esc(c.d)}</p></div>`).join('');
+const S=[
+ ['Hardware and PCB','Altium Designer, LTspice, schematic capture and layout, analog and digital circuits, worst-case analysis, power electronics, validation and test, soldering, CAN, isoSPI, I2C, UART'],
+ ['Digital design and verification','SystemVerilog, RTL design, testbench verification, FPGA prototyping on Xilinx Spartan-7 with Vivado'],
+ ['Embedded','STM32, ESP32, Arduino, Raspberry Pi, RTOS, sensor integration, real-time firmware'],
+ ['Programming and modeling','C/C++, Python, MATLAB/Simulink, Git, circuit simulation, vehicle-dynamics simulation']
+];
+document.getElementById('sk').innerHTML=S.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
